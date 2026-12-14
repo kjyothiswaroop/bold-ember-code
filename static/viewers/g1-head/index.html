@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 2-DOF head</title>
+<style>
+  :root { --bg: #f3f4f6; --panel: #ffffffd9; --ink: #1f2937; --muted: #6b7280; --accent: #2563eb; --line: #d1d5db; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111827; --panel: #1f2937d9; --ink: #f3f4f6; --muted: #9ca3af; --accent: #60a5fa; --line: #374151; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  #view { position: absolute; inset: 0; }
+  canvas { display: block; touch-action: none; }
+  #panel { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; border-radius: 10px;
+    background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(6px);
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px 18px; align-items: end; }
+  label { display: block; font-weight: 600; }
+  label span { float: right; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--accent); margin: 6px 0 0; }
+  .side { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  button { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line);
+    border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .check { font-weight: 400; color: var(--muted); white-space: nowrap; }
+  #hint { position: absolute; top: 10px; left: 14px; color: var(--muted); font-size: 12px; }
+  #msg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; }
+  @media (max-width: 520px) { #panel { grid-template-columns: 1fr; } .side { flex-direction: row; align-items: center; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="hint">Drag to rotate the view. Scroll to zoom.</div>
+<div id="msg">Loading the model...</div>
+<div id="panel">
+  <div>
+    <label for="yaw">Yaw <span id="yawv"></span></label>
+    <input id="yaw" type="range" step="0.5">
+  </div>
+  <div>
+    <label for="pitch">Pitch <span id="pitchv"></span></label>
+    <input id="pitch" type="range" step="0.5">
+  </div>
+  <div class="side">
+    <label class="check"><input id="cone" type="checkbox" checked> Camera view</label>
+    <button id="reset" type="button">Reset</button>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+// Joint angles (degrees) at which the camera looks straight ahead and level. The model's rest pose is joint angle 0.
+const YAW_STRAIGHT = 32.2, PITCH_LEVEL = 6.7;
+const YAW_GEAR = -1.1;          // pinion angle per yaw angle (gear pair)
+const CAM_FOV = [82.4, 52.4];   // ZED Mini rectified left eye, horizontal x vertical (degrees)
+
+const view = document.getElementById("view"), msg = document.getElementById("msg");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 10);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8892a0, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(0.4, 0.8, 0.5);
+scene.add(sun);
+
+// The model is Z up, metres. "world" converts it to three.js (Y up) and turns "straight ahead" toward the viewer side.
+const world = new THREE.Group();
+world.rotation.x = -Math.PI / 2;
+scene.add(world);
+const bodies = {};
+for (const name of ["base", "yaw_body", "pitch_body", "pinion_body", "wheel"]) {
+  bodies[name] = new THREE.Group();
+  bodies[name].matrixAutoUpdate = false;
+  world.add(bodies[name]);
+}
+
+// Rotation by `deg` about the line through `pivot` along `axis`.
+function about(joint, deg) {
+  const p = new THREE.Vector3(...joint.pivot), a = new THREE.Vector3(...joint.axis).normalize();
+  return new THREE.Matrix4().makeTranslation(p.x, p.y, p.z)
+    .multiply(new THREE.Matrix4().makeRotationAxis(a, THREE.MathUtils.degToRad(deg)))
+    .multiply(new THREE.Matrix4().makeTranslation(-p.x, -p.y, -p.z));
+}
+
+let meta;
+const yawIn = document.getElementById("yaw"), pitchIn = document.getElementById("pitch");
+function words(v, pos, neg) { return Math.abs(v) < 0.25 ? "0°" : `${Math.abs(v).toFixed(1)}° ${v > 0 ? pos : neg}`; }
+function pose() {
+  const yaw = +yawIn.value + YAW_STRAIGHT;      // slider 0 = straight ahead
+  const pitch = +pitchIn.value + PITCH_LEVEL;   // slider 0 = level, positive = down
+  const mYaw = about(meta.joint_yaw, yaw);
+  const mPitch = mYaw.clone().multiply(about(meta.joint_pitch, pitch));
+  bodies.yaw_body.matrix.copy(mYaw);
+  bodies.pitch_body.matrix.copy(mPitch);
+  bodies.pinion_body.matrix.copy(about(meta.joint_yaw_motor, YAW_GEAR * yaw));
+  bodies.wheel.matrix.copy(mPitch.clone().multiply(about(meta.joint_pitch_motor, pitch)));
+  for (const b of Object.values(bodies)) b.matrixWorldNeedsUpdate = true;
+  document.getElementById("yawv").textContent = words(+yawIn.value, "left", "right");
+  document.getElementById("pitchv").textContent = words(+pitchIn.value, "down", "up");
+}
+
+function viewCone() {  // the camera's field of view as a thin pyramid, fixed to the pitch body
+  const o = new THREE.Vector3(...meta.camera.pos), f = new THREE.Vector3(...meta.camera.view).normalize();
+  const side = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 0, 1)).normalize();
+  const up = new THREE.Vector3().crossVectors(side, f);
+  const L = 0.11, w = L * Math.tan(THREE.MathUtils.degToRad(CAM_FOV[0] / 2)), h = L * Math.tan(THREE.MathUtils.degToRad(CAM_FOV[1] / 2));
+  const c = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([a, b]) =>
+    o.clone().addScaledVector(f, L).addScaledVector(side, a * w).addScaledVector(up, b * h));
+  const tri = [], edge = [];
+  for (let i = 0; i < 4; i++) { tri.push(o, c[i], c[(i + 1) % 4]); edge.push(o, c[i], c[i], c[(i + 1) % 4]); }
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.BufferGeometry().setFromPoints(tri),
+    new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })));
+  g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(edge),
+    new THREE.LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.7 })));
+  return g;
+}
+
+function resize() {
+  const w = view.clientWidth, h = view.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", resize);
+
+function home() {  // three-quarter view from the front left, above
+  const target = new THREE.Vector3(0.06, 0.035, -0.01);
+  const narrow = view.clientWidth / view.clientHeight < 1.1;
+  camera.position.copy(target).add(new THREE.Vector3(0.36, 0.2, 0.34).multiplyScalar(narrow ? 1.5 : 1));
+  controls.target.copy(target);
+  controls.update();
+}
+
+try {
+  meta = await (await fetch("head_meta.json")).json();
+  const gltf = await new GLTFLoader().loadAsync("head.glb");
+  const meshes = [];
+  gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  for (const m of meshes) {
+    const body = bodies[m.name.split("__")[0]];
+    if (!body) continue;
+    m.geometry.computeVertexNormals();
+    m.material.side = THREE.DoubleSide;
+    body.add(new THREE.Mesh(m.geometry, m.material));
+  }
+  // the model's "straight ahead" at YAW_STRAIGHT is its +X; show it turned so the front faces the default view
+  const cone = viewCone();
+  bodies.pitch_body.add(cone);
+  yawIn.min = Math.ceil(meta.joint_yaw.lower - YAW_STRAIGHT); yawIn.max = Math.floor(meta.joint_yaw.upper - YAW_STRAIGHT);
+  pitchIn.min = Math.ceil(meta.joint_pitch.lower - PITCH_LEVEL); pitchIn.max = Math.floor(meta.joint_pitch.upper - PITCH_LEVEL);
+  const reset = () => { yawIn.value = 0; pitchIn.value = 0; pose(); home(); };
+  yawIn.addEventListener("input", pose);
+  pitchIn.addEventListener("input", pose);
+  document.getElementById("reset").addEventListener("click", reset);
+  document.getElementById("cone").addEventListener("change", (e) => { cone.visible = e.target.checked; });
+  const q = new URLSearchParams(location.search);  // ?yaw=..&pitch=.. sets a start pose
+  resize();
+  reset();
+  if (q.has("yaw")) yawIn.value = q.get("yaw");
+  if (q.has("pitch")) pitchIn.value = q.get("pitch");
+  pose();
+  msg.remove();
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  window.viewerReady = true;
+} catch (err) {
+  msg.textContent = "The 3D model could not be loaded.";
+  console.error(err);
+}
+</script>
+</body>
+</html>

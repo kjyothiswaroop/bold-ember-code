@@ -1,0 +1,102 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1010'>
+<defs><marker id='a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0 0 L10 5 L0 10 z' fill='#6b7280'/></marker><marker id='b' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M10 0 L0 5 L10 10 z' fill='#6b7280'/></marker></defs>
+<rect width='1000' height='1010' fill='#ffffff'/>
+<rect x='10' y='10' width='980' height='560' rx='14' fill='#fffbeb' stroke='#b45309' stroke-width='1.2'/><rect x='10' y='10' width='44' height='560' rx='14' fill='#b45309'/><rect x='34' y='10' width='20' height='560' fill='#b45309'/><text transform='translate(38 290.0) rotate(-90)' font-size='13' font-weight='700' fill='#ffffff' text-anchor='middle' letter-spacing='0.8' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>1   DATA COLLECTION (SIMULATION)</text>
+<rect x='10' y='582' width='980' height='160' rx='14' fill='#f0fdfa' stroke='#0f766e' stroke-width='1.2'/><rect x='10' y='582' width='44' height='160' rx='14' fill='#0f766e'/><rect x='34' y='582' width='20' height='160' fill='#0f766e'/><text transform='translate(38 662.0) rotate(-90)' font-size='13' font-weight='700' fill='#ffffff' text-anchor='middle' letter-spacing='0.8' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>2   TRAINING</text>
+<rect x='10' y='754' width='980' height='246' rx='14' fill='#eff6ff' stroke='#1d4ed8' stroke-width='1.2'/><rect x='10' y='754' width='44' height='246' rx='14' fill='#1d4ed8'/><rect x='34' y='754' width='20' height='246' fill='#1d4ed8'/><text transform='translate(38 877.0) rotate(-90)' font-size='13' font-weight='700' fill='#ffffff' text-anchor='middle' letter-spacing='0.8' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>3   INFERENCE (REAL ROBOT)</text>
+<rect x='74' y='30' width='280' height='96' rx='10' fill='#ffffff' stroke='#6b7280' stroke-width='2'/>
+<text x='90' y='62' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Grasp annotations</text>
+<text x='90' y='88' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>gripper poses per object,</text>
+<text x='90' y='108' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>checked by a lift test</text>
+<rect x='374' y='30' width='280' height='96' rx='10' fill='#ffffff' stroke='#6b7280' stroke-width='2'/>
+<text x='390' y='62' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Robot model</text>
+<text x='390' y='88' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>G1 + Dex1-1 grippers</text>
+<text x='390' y='108' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>+ 2-DOF head, 3 cameras</text>
+<rect x='674' y='30' width='280' height='96' rx='10' fill='#ffffff' stroke='#6b7280' stroke-width='2'/>
+<text x='690' y='62' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Lab twin</text>
+<text x='690' y='88' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>room, table, objects;</text>
+<text x='690' y='108' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>matched cameras</text>
+<path d='M 214.0 126 L 214.0 157' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 514.0 126 L 514.0 157' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 814.0 126 L 814.0 157' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<rect x='74' y='160' width='880' height='76' rx='10' fill='#ffffff' stroke='#b45309' stroke-width='2'/>
+<text x='90' y='192' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Scripted expert</text>
+<text x='90' y='218' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>chooses a grasp pose and a stance, then plans paths for the pelvis, the torso and both palms</text>
+<rect x='74' y='272' width='280' height='96' rx='10' fill='#ffffff' stroke='#b45309' stroke-width='2'/>
+<text x='90' y='304' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Upper body: Pink IK</text>
+<text x='90' y='330' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>arms and waist (17 joints)</text>
+<text x='90' y='350' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>follow the palm paths</text>
+<rect x='374' y='272' width='280' height='96' rx='10' fill='#ffffff' stroke='#b45309' stroke-width='2'/>
+<text x='390' y='304' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Lower body: HOMIE</text>
+<text x='390' y='330' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>velocity and height command</text>
+<text x='390' y='350' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>to 12 leg joints</text>
+<rect x='674' y='272' width='280' height='96' rx='10' fill='#ffffff' stroke='#b45309' stroke-width='2'/>
+<text x='690' y='304' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Head: look-at</text>
+<text x='690' y='330' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>yaw and pitch keep the</text>
+<text x='690' y='350' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>camera on the object</text>
+<path d='M 214.0 236 L 214.0 269' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 514.0 236 L 514.0 269' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 814.0 236 L 814.0 269' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 214.0 368 L 214.0 401' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 514.0 368 L 514.0 401' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 814.0 368 L 814.0 401' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<rect x='74' y='404' width='880' height='66' rx='10' fill='#ffffff' stroke='#b45309' stroke-width='2'/>
+<text x='90' y='436' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Isaac Sim</text>
+<text x='90' y='462' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>the robot walks, reaches, grasps and lifts; head camera and two wrist cameras record</text>
+<path d='M 314 470 L 314 484' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 314 486 L 410 524 L 314 562 L 218 524 Z' fill='#ffffff' stroke='#b45309' stroke-width='2'/>
+<text x='314' y='530' font-size='15' font-weight='700' fill='#1f2937' text-anchor='middle' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Object lifted?</text>
+<rect x='74' y='500' width='110' height='48' rx='10' fill='#ffffff' stroke='#6b7280' stroke-width='2'/>
+<text x='129' y='530' font-size='15' font-weight='700' fill='#1f2937' text-anchor='middle' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Discard</text>
+<path d='M 218 524 L 187 524' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<text x='204' y='516' font-size='13' font-weight='500' fill='#374151' text-anchor='middle' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>no</text>
+<rect x='524' y='490' width='430' height='68' rx='10' fill='#ffffff' stroke='#b45309' stroke-width='2'/>
+<text x='540' y='518' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Save episode</text>
+<text x='540' y='542' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>3 camera views, joint state, actions, instruction</text>
+<path d='M 410 524 L 521 524' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<text x='436' y='516' font-size='13' font-weight='500' fill='#374151' text-anchor='middle' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>yes</text>
+<rect x='74' y='606' width='280' height='112' rx='10' fill='#ffffff' stroke='#0f766e' stroke-width='2'/>
+<text x='90' y='638' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Dataset</text>
+<text x='90' y='664' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>observations: 3 images,</text>
+<text x='90' y='684' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>joint state, instruction</text>
+<text x='90' y='704' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>labels: the expert's actions</text>
+<rect x='374' y='606' width='280' height='112' rx='10' fill='#ffffff' stroke='#0f766e' stroke-width='2'/>
+<text x='390' y='638' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Fine-tune π0.5</text>
+<text x='390' y='664' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>vision-language-action model,</text>
+<text x='390' y='684' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>LoRA, 50,000 steps</text>
+<rect x='674' y='606' width='280' height='112' rx='10' fill='#ffffff' stroke='#0f766e' stroke-width='2'/>
+<text x='690' y='638' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Trained policy</text>
+<text x='690' y='664' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>predicts a 1 s action chunk:</text>
+<text x='690' y='684' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>walking command + joint</text>
+<text x='690' y='704' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>targets</text>
+<path d='M 739 558 L 739 574 L 214.0 574 L 214.0 603' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 354 662.0 L 371 662.0' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 654 662.0 L 671 662.0' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<rect x='74' y='778' width='200' height='96' rx='10' fill='#ffffff' stroke='#1d4ed8' stroke-width='2'/>
+<text x='90' y='810' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Observations</text>
+<text x='90' y='836' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>3 cameras, joint</text>
+<text x='90' y='856' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>state, instruction</text>
+<rect x='300' y='778' width='200' height='96' rx='10' fill='#ffffff' stroke='#1d4ed8' stroke-width='2'/>
+<text x='316' y='810' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>π0.5 policy</text>
+<text x='316' y='836' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>real-time chunking</text>
+<text x='316' y='856' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>on a GPU workstation</text>
+<rect x='752' y='798' width='200' height='120' rx='10' fill='#ffffff' stroke='#1d4ed8' stroke-width='2'/>
+<text x='768' y='830' font-size='17' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Unitree G1</text>
+<text x='768' y='856' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>29 body joints,</text>
+<text x='768' y='876' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>2 grippers, head</text>
+<text x='768' y='896' font-size='14' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>PD control</text>
+<rect x='526' y='770' width='200' height='60' rx='10' fill='#ffffff' stroke='#1d4ed8' stroke-width='2'/>
+<text x='540' y='794' font-size='16' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>HOMIE</text>
+<text x='540' y='816' font-size='13' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>walking command to legs</text>
+<rect x='526' y='842' width='200' height='60' rx='10' fill='#ffffff' stroke='#1d4ed8' stroke-width='2'/>
+<text x='540' y='866' font-size='16' font-weight='700' fill='#1f2937' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>Joint targets</text>
+<text x='540' y='888' font-size='13' font-weight='400' fill='#4b5563' text-anchor='start' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>waist, arms, grippers, head</text>
+<path d='M 814.0 718 L 814.0 742 L 400.0 742 L 400.0 775' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 274 826.0 L 297 826.0' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 500 826.0 L 512 826.0 L 512 800 L 523 800' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 512 826.0 L 512 872 L 523 872' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 726 800 L 738 800 L 738 838 L 749 838' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 726 872 L 749 872' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<path d='M 852.0 918 L 852.0 972 L 174.0 972 L 174.0 877' fill='none' stroke='#6b7280' stroke-width='2.2' marker-end='url(#a)'/>
+<text x='500' y='964' font-size='13' font-weight='500' fill='#374151' text-anchor='middle' font-family='Inter, Lato, Helvetica, Arial, sans-serif'>camera images and joint state</text>
+</svg>

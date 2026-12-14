@@ -15,6 +15,15 @@ weight: 1
 draft: false
 share: false
 video: /videos/g1-locomanip2/summary.mp4
+links:
+  - name: Training and policy server code
+    url: https://github.com/Whole-Body-Control-Unitree-G1/openpi/tree/kjs-g1-lerobot-port
+    icon: github
+    icon_pack: fab
+  - name: Real-robot inference code
+    url: https://github.com/Whole-Body-Control-Unitree-G1/GR00T-WholeBodyControl/tree/kjs_height_adjust/decoupled_wbc/scripts
+    icon: github
+    icon_pack: fab
 author: Jyothi Swaroop
 project_title: 'Sim2Real Loco-Manipulation on a Unitree G1 with π0.5'
 ---

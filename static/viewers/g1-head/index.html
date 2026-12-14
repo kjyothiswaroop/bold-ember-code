@@ -31,8 +31,8 @@
 </style>
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "./vendor/build/three.module.js",
+  "three/addons/": "./vendor/jsm/"
 } }
 </script>
 </head>
@@ -66,7 +66,12 @@ const YAW_GEAR = -1.1;          // pinion angle per yaw angle (gear pair)
 const CAM_FOV = [82.4, 52.4];   // ZED Mini rectified left eye, horizontal x vertical (degrees)
 
 const view = document.getElementById("view"), msg = document.getElementById("msg");
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+catch (e) {  // no WebGL in this browser: show a picture of the model instead of an endless "Loading"
+  document.body.innerHTML = '<div style="color:var(--ink);padding:10px 14px">This browser could not start WebGL, so the interactive model is shown as a picture.</div><img src="fallback.png" alt="The 2-DOF head with the view of its camera" style="display:block;width:100%;height:auto">';
+  throw e;
+}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 view.appendChild(renderer.domElement);
 const scene = new THREE.Scene();

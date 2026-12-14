@@ -48,7 +48,7 @@ The goal of this project is a humanoid robot that walks to a table, reaches for 
 
 The robot is a **Unitree G1**. The stock robot cannot do this task well. It has no hands that hold an object reliably, and it has only one fixed camera in the torso. Thus the first step was to build the robot that the task needs.
 
-This post is Part 1 of two.
+This is Part 1 of 2. [Part 2](../g1-locomanip-sim2real/) collects the data in simulation instead.
 
 ### My contributions
 
@@ -56,7 +56,7 @@ This post is Part 1 of two.
 - **Teleoperation.** Three additions to NVIDIA SONIC: head retargeting, parallel gripper control and a stereo view in the headset.
 - **First policy.** Demonstrations, fine-tuning of **GR00T** and the first run on the real robot.
 
-Part 2 describes the simulation, the automatic data collection, the sim2real work and the policy that walks and picks.
+[Part 2](../g1-locomanip-sim2real/) describes the simulation, the automatic data collection, the policy that walks and picks, and a first sim2real attempt.
 
 -----------------------------------------------------------------
 ## Hardware Setup
@@ -82,7 +82,7 @@ The head is the 2-DOF neck of the open-source [TWIST2](https://yanjieze.com/TWIS
 - **Yaw:** approximately 120 degrees to each side.
 - **Pitch:** 30 degrees up and 90 degrees down.
 
-<iframe src="/viewers/g1-head/?v=3" title="Interactive 3D model of the 2-DOF head" loading="lazy"
+<iframe src="/viewers/g1-head/?v=6" title="Interactive 3D model of the 2-DOF head" loading="lazy"
   style="width:100%; height:480px; border:1px solid #d1d5db; border-radius:10px;"></iframe>
 
 *Interactive model: move the two sliders to turn the yaw and pitch joints. Drag in the view to look from a different side. The blue shape shows the field of view of the left camera.*
@@ -245,7 +245,7 @@ The model runs on a workstation with a GPU. The decoder runs at the control freq
 
 The pick and place task shows that the hardware, the teleoperation and the training pipeline work together. But each demonstration needs an operator, and the full task also includes walking. It needs many hundreds of demonstrations, and teleoperation does not scale to this number.
 
-Part 2 describes the answer: a simulated copy of this robot, automatic data collection in simulation, and the transfer of the trained policy to the real robot.
+[Part 2](../g1-locomanip-sim2real/) describes the answer: a simulated copy of this robot, automatic data collection in simulation, and a first transfer of the trained policy to the real robot.
 
 -----------------------------------------------------------------
 ## Acknowledgments

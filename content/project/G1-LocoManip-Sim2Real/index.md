@@ -35,9 +35,11 @@ details.more summary { cursor: pointer; font-weight: 600; }
 -----------------------------------------------------------------
 ## Overview
 
-Collecting demonstrations for a humanoid by teleoperation is slow and hard. On the real robot it means battery charging between sessions, a gantry and a spotter for safety, and an operator who must walk, reach and grasp cleanly in one take. This project uses **simulation** in place of that. A scripted expert produces walk-and-pick demonstrations in a copy of the lab, and a vision-language-action model, **π0.5** [1], is fine-tuned on them.
+In [Part 1](../g1-locomanip-hardware/) the demonstrations were collected by teleoperation. That is slow. On the real robot it means battery charging between sessions, a gantry and a spotter for safety, and an operator who must walk, reach and grasp cleanly in one take.
 
-[Part 1](../g1-locomanip-hardware/) built the robot. In this part I developed the data collection and inference pipelines, and I am working to close the sim2real gap along several routes: scene and camera matching, data variety, real demonstrations and RL fine-tuning.
+This part asks what happens if **simulation** does that work. A scripted expert collects walk-and-pick demonstrations in a copy of the lab, a vision-language-action model, **π0.5** [1], is fine-tuned on them, and the policy is run and measured in simulation. I developed this data collection and inference pipeline.
+
+The same policy was then tried on the real robot. The Sim2Real section shows that attempt and the gaps that remain.
 
 <div class="wide-figure"><a href="pipeline.svg" target="_blank" title="Open the diagram at full size"><img src="pipeline.svg" alt="Pipeline in three stages: real to sim (grasp annotations, robot model, lab twin), collect (scripted expert, parallel collection, dataset), train and deploy (pi0.5 fine-tune, policy server, study in simulation, real G1)"/></a></div>
 
@@ -141,7 +143,7 @@ The policy also picks other objects. After a further fine-tune on cluttered desk
 </video>
 
 
-The policy trained in simulation walks the real robot to the table and stops in front of it. At the table the hand rises toward the cube and then hesitates.
+Sim2Real was also attempted: the policy trained in simulation ran on the real robot with no real data. It walks the robot to the table and stops in front of it. At the table the hand rises toward the cube and then hesitates. The analysis below looks at the gaps between simulation and the real robot.
 
 <div class="wide-figure"><a href="architecture.svg" target="_blank" title="Open the diagram at full size"><img src="architecture.svg" alt="Inference on the real robot: the Unitree G1, a control laptop with the policy client and the HOMIE walking policy, and a GPU workstation with the pi0.5 policy server"/></a></div>
 
